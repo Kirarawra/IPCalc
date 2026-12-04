@@ -29,7 +29,11 @@ def hitung_subnet(ip):
 
         # Menghitung jumlah host yang dapat digunakan
         # Dikurangi 2 karena Network dan Broadcast tidak digunakan sebagai host
-        "Jumlah Host": max(0, subnet.num_addresses - 2)
+        "Jumlah Host": (
+            2 if subnet.prefixlen == 31
+            else 1 if subnet.prefixlen == 32
+            else max(0, subnet.num_addresses - 2)
+        )
     }
 
     # Mengembalikan seluruh hasil perhitungan ke program utama
